@@ -1,0 +1,23 @@
+[options]
+mode bmc
+depth 30
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal rtl/sync_2ff.sv
+read -formal rtl/gray_counter.sv
+read -formal rtl/fifo_mem.sv
+read -formal rtl/fifo_control.sv
+read -formal rtl/async_fifo.sv
+read -formal formal/fifo_formal.sv
+prep -top fifo_formal
+
+[files]
+rtl/sync_2ff.sv
+rtl/gray_counter.sv
+rtl/fifo_mem.sv
+rtl/fifo_control.sv
+rtl/async_fifo.sv
+formal/fifo_formal.sv
